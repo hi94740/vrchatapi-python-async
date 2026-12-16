@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | 
+**ids** | **List[str]** |  | 
 **version** | **int** |  | 
 
 ## Example

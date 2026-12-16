@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **apple_details** | **object** | Details of an account on another service linked to this one. | [optional] 
 **apple_id** | **str** |  | [optional] 
 **auth_token** | **str** | The auth token for NEWLY REGISTERED ACCOUNTS ONLY (/auth/register) | [optional] 
-**banner_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. May be empty. | [optional] 
+**banner_color** | **str** | A &#x60;Color&#x60;, or an empty string. | [optional] 
 **banner_type** | [**BannerType**](BannerType.md) |  | [optional] 
 **banner_url** | **str** |  | [optional] 
 **completed_tutorials** | **List[str]** |  | [optional] 
@@ -57,7 +57,7 @@ Name | Type | Description | Notes
 **is_economy_creator** | **bool** |  | [optional] [default to False]
 **is_friend** | **bool** |  | [default to False]
 **is_temporary** | **bool** |  | [optional] [default to False]
-**last_activity** | **datetime** |  | [optional] 
+**last_activity** | **datetime** |  | 
 **last_login** | **datetime** |  | 
 **last_mobile** | **datetime** |  | 
 **last_platform** | **str** | This is normally &#x60;android&#x60;, &#x60;ios&#x60;, &#x60;standalonewindows&#x60;, &#x60;web&#x60;, or the empty value &#x60;&#x60;, but also supposedly can be any random Unity version such as &#x60;2019.2.4-801-Release&#x60; or &#x60;2019.2.2-772-Release&#x60; or even &#x60;unknownplatform&#x60;. | 
@@ -73,7 +73,7 @@ Name | Type | Description | Notes
 **personalization_opt_out** | **bool** |  | [optional] 
 **pico_id** | **str** |  | [optional] 
 **platform** | **str** |  | [optional] 
-**platform_history** | [**List[PlatformHistoryEntry]**](PlatformHistoryEntry.md) |  | [optional] 
+**platform_history** | [**List[PlatformHistoryItem]**](PlatformHistoryItem.md) |  | [optional] 
 **presence** | [**CurrentUserPresence**](CurrentUserPresence.md) |  | [optional] 
 **profile_effect** | **str** |  | [optional] 
 **pronouns** | **str** |  | 

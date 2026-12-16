@@ -1126,3 +1126,55 @@ async def test_friend_online_without_user_updates_location_without_guessing_prof
     assert friend.data["status"] == "ask me"
     assert sibling.data == sibling_before
     assert account.available
+
+
+@pytest.mark.parametrize("activity", ["", None, "2026-12-12T18:15:00Z"])
+@pytest.mark.parametrize("age_status", ["verified", "18+"])
+@pytest.mark.parametrize("method", ["totp", "emailOtp"])
+async def test_spec_upgrade_preserves_dictionary_auth_and_user_responses(
+    activity, age_status, method
+):
+    from aiohttp import web
+    from vrchatapi import UpdateUserRequest
+
+    server = MockVRCServer()
+    user_id = "usr_12345678-1234-1234-1234-123456789012"
+    profile = {"id": user_id, "displayName": "Friend", "ageVerificationStatus": age_status}
+    if activity != "":
+        profile["last_activity"] = activity
+    server.body = {"requiresTwoFactorAuth": [method]}
+
+    async def verify(request):
+        assert (await request.json())["code"] == "123456"
+        server.body = profile
+        return web.json_response({"verified": True})
+
+    async def user(request):
+        if request.method == "PUT":
+            profile.update(await request.json())
+        return web.json_response(profile)
+
+    async def friends(request):
+        assert request.query["offline"] == "false"
+        return web.json_response([profile])
+
+    path = "totp" if method == "totp" else "emailotp"
+    server.app.router.add_post(f"/auth/twofactorauth/{path}/verify", verify)
+    server.app.router.add_route("*", f"/users/{user_id}", user)
+    server.app.router.add_get("/auth/user/friends", friends)
+    await server.start()
+    try:
+        async with VRChatAPI() as api:
+            api.api_client.configuration.host = server.base_url
+            with pytest.raises(TwoFactorAuthRequired) as exc:
+                await api.get_current_user()
+            assert exc.value.challenge.value == method
+            confirm = api.verify2_fa if method == "totp" else api.verify2_fa_email_code
+            assert await confirm("123456") == {"verified": True}
+            assert await api.get_current_user() == profile
+            assert await api.get_friends(0, 100, False) == [profile]
+            assert await api.get_user(user_id) == profile
+            await api.update_user(user_id, UpdateUserRequest(status=None, status_description="new"))
+            assert (await api.get_user(user_id))["statusDescription"] == "new"
+    finally:
+        await server.stop()

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **str** |  | [optional] 
 **status_code** | **int** |  | 
+**waf_code** | **int** |  | [optional] 
 
 ## Example
 

@@ -1,15 +1,16 @@
 # InfoPushDataCategory
 
+A category of content. The fields depend on `type`.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ids** | **List[str]** |  | [optional] 
+**ids** | **List[str]** |  | 
+**name** | **object** |  | 
 **ips_query** | [**InfoPushIpsQuery**](InfoPushIpsQuery.md) |  | [optional] 
+**type** | **str** |  | 
 **max_cells** | **int** |  | [optional] 
-**name** | **object** |  | [optional] 
-**type** | **str** |  | [optional] 
 
 ## Example
 

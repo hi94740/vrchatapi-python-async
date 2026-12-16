@@ -187,6 +187,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**400** | The request failed validation. VRChat validates the request before it looks up the resource, so this response is returned even when the ID in the path does not exist. The message names the offending field or parameter. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -452,6 +453,7 @@ Finish an upload of a FileData. This will mark it as "complete". After uploading
 ```python
 import vrchatapi
 from vrchatapi.models.file import File
+from vrchatapi.models.file_data_type import FileDataType
 from vrchatapi.models.finish_file_data_upload_request import FinishFileDataUploadRequest
 from vrchatapi.rest import ApiException
 from pprint import pprint
@@ -479,7 +481,7 @@ async with vrchatapi.ApiClient(configuration) as api_client:
     api_instance = vrchatapi.FilesApi(api_client)
     file_id = 'file_id_example' # str | Must be a valid file ID.
     version_id = 1 # int | Version ID of the asset.
-    file_type = 'file' # str | Type of file.
+    file_type = vrchatapi.FileDataType() # FileDataType | Type of file.
     finish_file_data_upload_request = {"etags":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"],"maxParts":"0","nextPartNumber":"0"} # FinishFileDataUploadRequest | Please see documentation on ETag's: [https://teppen.io/2018/06/23/aws_s3_etags/](https://teppen.io/2018/06/23/aws_s3_etags/)  ETag's should NOT be present when uploading a `signature`. (optional)
 
     try:
@@ -500,7 +502,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file_id** | **str**| Must be a valid file ID. | 
  **version_id** | **int**| Version ID of the asset. | 
- **file_type** | **str**| Type of file. | 
+ **file_type** | [**FileDataType**](.md)| Type of file. | 
  **finish_file_data_upload_request** | [**FinishFileDataUploadRequest**](FinishFileDataUploadRequest.md)| Please see documentation on ETag&#39;s: [https://teppen.io/2018/06/23/aws_s3_etags/](https://teppen.io/2018/06/23/aws_s3_etags/)  ETag&#39;s should NOT be present when uploading a &#x60;signature&#x60;. | [optional] 
 
 ### Return type
@@ -521,6 +523,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -600,6 +603,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1030,6 +1034,7 @@ Retrieves the upload status for file upload. Can currently only be accessed when
 
 ```python
 import vrchatapi
+from vrchatapi.models.file_data_type import FileDataType
 from vrchatapi.models.file_version_upload_status import FileVersionUploadStatus
 from vrchatapi.rest import ApiException
 from pprint import pprint
@@ -1057,7 +1062,7 @@ async with vrchatapi.ApiClient(configuration) as api_client:
     api_instance = vrchatapi.FilesApi(api_client)
     file_id = 'file_id_example' # str | Must be a valid file ID.
     version_id = 1 # int | Version ID of the asset.
-    file_type = 'file' # str | Type of file.
+    file_type = vrchatapi.FileDataType() # FileDataType | Type of file.
 
     try:
         # Check FileData Upload Status
@@ -1077,7 +1082,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file_id** | **str**| Must be a valid file ID. | 
  **version_id** | **int**| Version ID of the asset. | 
- **file_type** | **str**| Type of file. | 
+ **file_type** | [**FileDataType**](.md)| Type of file. | 
 
 ### Return type
 
@@ -1097,6 +1102,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Current FileVersion upload status. Contains the uploadId needed for uploading, as well as the already uploaded parts. |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1182,6 +1188,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1262,6 +1269,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**400** | The request failed validation. VRChat validates the request before it looks up the resource, so this response is returned even when the ID in the path does not exist. The message names the offending field or parameter. |  -  |
 **404** | The requested resource does not exist. The message varies by resource and by route, and only some name the id. Worlds sometimes answer &#x60;model &lt;worldId&gt; not found&#x60; instead of &#x60;World &lt;worldId&gt; not found&#x60;. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1281,6 +1289,7 @@ Starts an upload of a specific FilePart. This endpoint will return an AWS URL wh
 
 ```python
 import vrchatapi
+from vrchatapi.models.file_data_type import FileDataType
 from vrchatapi.models.file_upload_url import FileUploadURL
 from vrchatapi.rest import ApiException
 from pprint import pprint
@@ -1308,7 +1317,7 @@ async with vrchatapi.ApiClient(configuration) as api_client:
     api_instance = vrchatapi.FilesApi(api_client)
     file_id = 'file_id_example' # str | Must be a valid file ID.
     version_id = 1 # int | Version ID of the asset.
-    file_type = 'file' # str | Type of file.
+    file_type = vrchatapi.FileDataType() # FileDataType | Type of file.
     part_number = 1 # int | The part number to start uploading. If not provided, the first part will be started. (optional)
 
     try:
@@ -1329,7 +1338,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file_id** | **str**| Must be a valid file ID. | 
  **version_id** | **int**| Version ID of the asset. | 
- **file_type** | **str**| Type of file. | 
+ **file_type** | [**FileDataType**](.md)| Type of file. | 
  **part_number** | **int**| The part number to start uploading. If not provided, the first part will be started. | [optional] 
 
 ### Return type
@@ -1591,6 +1600,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1670,6 +1680,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1765,6 +1776,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -6,9 +6,9 @@ Constants
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**groups** | [**APIConfigConstantsGROUPS**](APIConfigConstantsGROUPS.md) |  | 
-**instance** | [**APIConfigConstantsINSTANCE**](APIConfigConstantsINSTANCE.md) |  | 
-**language** | [**APIConfigConstantsLANGUAGE**](APIConfigConstantsLANGUAGE.md) |  | 
+**groups** | [**APIConfigConstantsGroups**](APIConfigConstantsGroups.md) |  | 
+**instance** | [**APIConfigConstantsInstance**](APIConfigConstantsInstance.md) |  | 
+**language** | [**APIConfigConstantsLanguage**](APIConfigConstantsLanguage.md) |  | 
 
 ## Example
 

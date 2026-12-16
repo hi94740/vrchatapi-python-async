@@ -5,13 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ai_disclosure** | **str** | The author&#39;s account of how AI was used in the world. Empty when the author gave none. | [optional] 
 **author_id** | **str** | A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed. | [optional] 
 **author_name** | **str** |  | 
 **capacity** | **int** |  | 
 **created_at** | **datetime** |  | [optional] 
 **default_content_settings** | [**InstanceContentSettings**](InstanceContentSettings.md) |  | [optional] 
 **description** | **str** |  | [optional] 
-**disabled_prop_abilities** | **List[object]** |  | [optional] 
+**disabled_prop_abilities** | **List[str]** |  | [optional] 
 **favorite_group** | **str** |  | [optional] 
 **favorite_id** | **str** |  | [optional] 
 **favorites** | **int** |  | [optional] [default to 0]
@@ -21,6 +22,7 @@ Name | Type | Description | Notes
 **image_url** | **str** |  | 
 **is_hype_train_eligible** | **bool** |  | [optional] 
 **labs_publication_date** | **str** |  | [optional] 
+**major_updated_at** | **datetime** |  | [optional] 
 **name** | **str** |  | 
 **occupants** | **int** |  | [optional] [default to 0]
 **organization** | **str** |  | [optional] [default to 'vrchat']
@@ -30,6 +32,7 @@ Name | Type | Description | Notes
 **recommended_capacity** | **int** |  | [optional] 
 **release_status** | [**ReleaseStatus**](ReleaseStatus.md) |  | [default to ReleaseStatus.PUBLIC]
 **store_id** | **str** |  | [optional] 
+**supported_platforms** | **List[str]** |  | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **thumbnail_image_url** | **str** |  | 
 **udon_products** | **List[str]** |  | [optional] 

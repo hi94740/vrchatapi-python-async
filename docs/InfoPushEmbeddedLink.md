@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **parameters** | **List[str]** |  | [optional] 
-**command** | **str** |  | [optional] 
+**command** | [**InfoPushCommand**](InfoPushCommand.md) |  | [optional] 
 **id** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 

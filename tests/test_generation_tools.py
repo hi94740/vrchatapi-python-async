@@ -14,7 +14,7 @@ from tools.stamp_package_readme import stamp
 
 def test_specification_pin():
     pin = download_spec.load_pin()
-    assert pin["version"] == "1.23.0"
+    assert pin["version"] == "1.24.0"
     assert pin["tag"] == "v" + pin["version"]
     assert pin["bundle"] == "openapi-3.0.yaml"
     assert len(pin["sha256"]) == 64
@@ -31,7 +31,7 @@ def test_download_checks_sha256_before_writing(tmp_path, monkeypatch):
 
     monkeypatch.setattr(download_spec, "urlopen", fetch)
     pin = {
-        "tag": "v1.23.0",
+        "tag": "v1.24.0",
         "bundle": "openapi-3.0.yaml",
         "sha256": hashlib.sha256(data).hexdigest(),
     }
@@ -40,7 +40,7 @@ def test_download_checks_sha256_before_writing(tmp_path, monkeypatch):
     assert target.read_bytes() == data
     assert seen == [(
         "https://github.com/vrchatapi/specification/releases/download/"
-        "v1.23.0/openapi-3.0.yaml", 60,
+        "v1.24.0/openapi-3.0.yaml", 60,
     )]
     target.write_bytes(b"keep existing input")
     pin["sha256"] = "0" * 64
@@ -110,7 +110,7 @@ def test_package_readme_refuses_unexpected_setup_shape(tmp_path):
     assert setup.read_bytes() == before
 
 
-@pytest.mark.parametrize("package_version", ["1.23.0", "1.21.0.post6"])
+@pytest.mark.parametrize("package_version", ["1.24.0", "1.21.0.post6"])
 def test_source_release_checks_version_without_writing(tmp_path, package_version):
     import subprocess
     import sys
@@ -119,7 +119,7 @@ def test_source_release_checks_version_without_writing(tmp_path, package_version
     (tmp_path / "vrchatapi").mkdir()
     (tmp_path / "setup.py").write_text(f'VERSION = "{package_version}"\n')
     (tmp_path / "vrchatapi/__init__.py").write_text(
-        '# The version of the OpenAPI document: 1.23.0\n'
+        '# The version of the OpenAPI document: 1.24.0\n'
         f'__version__ = "{package_version}"\n'
     )
     before = {p: p.read_bytes() for p in tmp_path.rglob("*.py")}
@@ -127,7 +127,7 @@ def test_source_release_checks_version_without_writing(tmp_path, package_version
         [sys.executable, str(root / "tools/check_source_release.py")],
         cwd=tmp_path, capture_output=True, text=True,
     )
-    assert (result.returncode == 0) == (package_version == "1.23.0")
+    assert (result.returncode == 0) == (package_version == "1.24.0")
     if result.returncode == 0:
-        assert result.stdout.strip() == "1.23.0"
+        assert result.stdout.strip() == "1.24.0"
     assert all(p.read_bytes() == data for p, data in before.items())

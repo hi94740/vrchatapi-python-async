@@ -92,7 +92,7 @@ class CurrentUser(TypedDict, total=False):
     personalizationOptOut: bool
     picoId: str
     platform: str
-    platform_history: list[PlatformHistoryEntry]
+    platform_history: list[PlatformHistoryItem]
     presence: CurrentUserPresence
     profileEffect: str
     pronouns: str
@@ -107,7 +107,7 @@ class CurrentUser(TypedDict, total=False):
     steamDetails: dict[str, Any]
     steamId: str
     tags: list[str]
-    temporaryExpiryDate: Any
+    temporaryExpiryDate: Any | None
     travelingToInstance: str
     travelingToLocation: str
     travelingToWorld: str
@@ -136,7 +136,7 @@ class PastDisplayName(TypedDict, total=False):
     updated_at: str
 
 
-class PlatformHistoryEntry(TypedDict, total=False):
+class PlatformHistoryItem(TypedDict, total=False):
     isMobile: bool
     platform: str | None
     recorded: str
@@ -224,13 +224,15 @@ class User(TypedDict, total=False):
 
 
 class World(TypedDict, total=False):
+    aiDisclosure: str
+    authorIconUrl: str
     authorId: str
     authorName: str
     capacity: int
     created_at: str
     defaultContentSettings: InstanceContentSettings
     description: str
-    disabledPropAbilities: list[Any]
+    disabledPropAbilities: list[str]
     favorites: int
     featured: bool
     heat: int
@@ -239,6 +241,7 @@ class World(TypedDict, total=False):
     instances: list[list[Any]]
     isHypeTrainEligible: bool
     labsPublicationDate: str
+    major_updated_at: str
     name: str
     namespace: str
     occupants: int
@@ -250,8 +253,9 @@ class World(TypedDict, total=False):
     publicationDate: str
     recommendedCapacity: int
     releaseStatus: str
-    slimInstances: list[Any]
+    slimInstances: list[WorldSlimInstance]
     storeId: str
+    supportedPlatforms: list[str]
     tags: list[str]
     thumbnailImageUrl: str
     udonProducts: list[str]
@@ -260,6 +264,13 @@ class World(TypedDict, total=False):
     urlList: list[str]
     version: int
     visits: int
+
+
+class WorldSlimInstance(TypedDict, total=False):
+    gameServerVersion: Any | None
+    instanceId: str
+    languageRatio: dict[str, Any]
+    n_users: int
 
 
 class UnityPackage(TypedDict, total=False):
@@ -288,10 +299,11 @@ __all__ = [
     "CurrentUser",
     "DiscordDetails",
     "PastDisplayName",
-    "PlatformHistoryEntry",
+    "PlatformHistoryItem",
     "CurrentUserPresence",
     "InstanceContentSettings",
     "User",
     "World",
+    "WorldSlimInstance",
     "UnityPackage",
 ]

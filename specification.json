@@ -1,7 +1,7 @@
 {
-  "version": "1.23.0",
-  "tag": "v1.23.0",
-  "commit": "5011d3fddc3db20bed5aedefac53b0ba4640038f",
+  "version": "1.24.0",
+  "tag": "v1.24.0",
+  "commit": "40bbf61a74b6f6894cd1d0e922095461d5734123",
   "bundle": "openapi-3.0.yaml",
-  "sha256": "71aa1e830837dbce4b89725a101cf4c648bbd34d9826f5d9b57a91ac09551c45"
+  "sha256": "85b7fc364e66b2235377555fa68f52c737439314ecd5466dc6c8c52db92b8f41"
 }

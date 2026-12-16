@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**get_frontend_branches**](MiscellaneousApi.md#get_frontend_branches) | **GET** /frontend/branches | List Frontend Branches
 [**get_health**](MiscellaneousApi.md#get_health) | **GET** /health | Check API Health
 [**get_info_push**](MiscellaneousApi.md#get_info_push) | **GET** /infoPush | Show Information Notices
+[**get_info_push_content**](MiscellaneousApi.md#get_info_push_content) | **GET** /infoPush/{entryId}/content | Get Content Shelf Results
 [**get_java_script**](MiscellaneousApi.md#get_java_script) | **GET** /js/app.js | Download JavaScript
 [**get_permission**](MiscellaneousApi.md#get_permission) | **GET** /permissions/{permissionId} | Get Permission
 [**get_system_time**](MiscellaneousApi.md#get_system_time) | **GET** /time | Current System Time
@@ -318,6 +319,7 @@ Fetches the CSS code to the frontend React website.
 
 ```python
 import vrchatapi
+from vrchatapi.models.frontend_variant import FrontendVariant
 from vrchatapi.rest import ApiException
 from pprint import pprint
 
@@ -332,7 +334,7 @@ configuration = vrchatapi.Configuration(
 async with vrchatapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vrchatapi.MiscellaneousApi(api_client)
-    variant = 'public' # str | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. (optional) (default to 'public')
+    variant = 'public' # FrontendVariant | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. (optional) (default to 'public')
     branch = 'main' # str | Specifies which git branch the site should load frontend source code from. (optional) (default to 'main')
 
     try:
@@ -351,7 +353,7 @@ async with vrchatapi.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **variant** | **str**| Specifies which &#x60;variant&#x60; of the site. Public is the end-user site, while &#x60;internal&#x60; is the staff-only site with special pages for moderation and management. | [optional] [default to &#39;public&#39;]
+ **variant** | [**FrontendVariant**](.md)| Specifies which &#x60;variant&#x60; of the site. Public is the end-user site, while &#x60;internal&#x60; is the staff-only site with special pages for moderation and management. | [optional] [default to &#39;public&#39;]
  **branch** | **str**| Specifies which git branch the site should load frontend source code from. | [optional] [default to &#39;main&#39;]
 
 ### Return type
@@ -373,6 +375,8 @@ No authorization required
 |-------------|-------------|------------------|
 **200** | **Note:** VRChat uses 302 Redirect to Cloudfront. The implementing library **must** support and follow redirects natively. |  -  |
 **400** | Error response when trying to download non-public and non-main JavaScript or CSS without Admin Credentials. |  -  |
+**401** | A variant other than the default needs a session. |  -  |
+**403** | Only an admin may fetch a variant other than the public one. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -584,15 +588,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_info_push**
-> List[InfoPush] get_info_push(require=require, include=include)
+> List[InfoPush] get_info_push(require, include, discover=discover)
 
 Show Information Notices
 
 IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
-
-`include` is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an "any of" search.
-
-`require` is used to limit what Information Pushes should be included in the response. This is usually used in combination with `include`, and is an "all of" search.
 
 ### Example
 
@@ -625,12 +625,13 @@ configuration.api_key['authCookie'] = os.environ["API_KEY"]
 async with vrchatapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vrchatapi.MiscellaneousApi(api_client)
-    require = 'require_example' # str | Tags to include (comma-separated). All of the tags needs to be present. (optional)
-    include = 'include_example' # str | Tags to include (comma-separated). Any of the tags needs to be present. (optional)
+    require = ['require_example'] # List[str] | Filter by tags. An entry needs all of them.
+    include = ['include_example'] # List[str] | Filter by tags. An entry needs at least one of them.
+    discover = True # bool |  (optional)
 
     try:
         # Show Information Notices
-        api_response = await api_instance.get_info_push(require=require, include=include)
+        api_response = await api_instance.get_info_push(require, include, discover=discover)
         print("The response of MiscellaneousApi->get_info_push:\n")
         pprint(api_response)
     except Exception as e:
@@ -644,8 +645,9 @@ async with vrchatapi.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **require** | **str**| Tags to include (comma-separated). All of the tags needs to be present. | [optional] 
- **include** | **str**| Tags to include (comma-separated). Any of the tags needs to be present. | [optional] 
+ **require** | [**List[str]**](str.md)| Filter by tags. An entry needs all of them. | 
+ **include** | [**List[str]**](str.md)| Filter by tags. An entry needs at least one of them. | 
+ **discover** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -669,6 +671,92 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_info_push_content**
+> InfoPushContent get_info_push_content(entry_id, n=n, next_cursor=next_cursor)
+
+Get Content Shelf Results
+
+Runs the `contentSource` of a `ContentShelf` entry and returns its results. It runs the source's own `params`, including filters the account may not pass to the source's endpoint directly.
+
+### Example
+
+* Api Key Authentication (authCookie):
+
+```python
+import vrchatapi
+from vrchatapi.models.info_push_content import InfoPushContent
+from vrchatapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vrchat.cloud/api/1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vrchatapi.Configuration(
+    host = "https://api.vrchat.cloud/api/1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: authCookie
+configuration.api_key['authCookie'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['authCookie'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with vrchatapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vrchatapi.MiscellaneousApi(api_client)
+    entry_id = 'ips_1fddd7dc-7d3f-4fc3-9e0a-f03378d4c520' # str | The ID of a `ContentShelf` entry.
+    n = 56 # int | The number of results to return. Only a content source with `pagination` pages. (optional)
+    next_cursor = 'next_cursor_example' # str | The `nextCursor` of the previous page. Only a content source with `pagination` pages. (optional)
+
+    try:
+        # Get Content Shelf Results
+        api_response = await api_instance.get_info_push_content(entry_id, n=n, next_cursor=next_cursor)
+        print("The response of MiscellaneousApi->get_info_push_content:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MiscellaneousApi->get_info_push_content: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **entry_id** | **str**| The ID of a &#x60;ContentShelf&#x60; entry. | 
+ **n** | **int**| The number of results to return. Only a content source with &#x60;pagination&#x60; pages. | [optional] 
+ **next_cursor** | **str**| The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. | [optional] 
+
+### Return type
+
+[**InfoPushContent**](InfoPushContent.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The results of a content shelf. |  -  |
+**400** | The request failed validation. VRChat validates the request before it looks up the resource, so this response is returned even when the ID in the path does not exist. The message names the offending field or parameter. |  -  |
+**401** | Error response due to missing auth cookie. |  -  |
+**404** | No content shelf has that ID. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_java_script**
 > str get_java_script(variant=variant, branch=branch)
 
@@ -681,6 +769,7 @@ Fetches the JavaScript code to the frontend React website.
 
 ```python
 import vrchatapi
+from vrchatapi.models.frontend_variant import FrontendVariant
 from vrchatapi.rest import ApiException
 from pprint import pprint
 
@@ -695,7 +784,7 @@ configuration = vrchatapi.Configuration(
 async with vrchatapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vrchatapi.MiscellaneousApi(api_client)
-    variant = 'public' # str | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. (optional) (default to 'public')
+    variant = 'public' # FrontendVariant | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. (optional) (default to 'public')
     branch = 'main' # str | Specifies which git branch the site should load frontend source code from. (optional) (default to 'main')
 
     try:
@@ -714,7 +803,7 @@ async with vrchatapi.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **variant** | **str**| Specifies which &#x60;variant&#x60; of the site. Public is the end-user site, while &#x60;internal&#x60; is the staff-only site with special pages for moderation and management. | [optional] [default to &#39;public&#39;]
+ **variant** | [**FrontendVariant**](.md)| Specifies which &#x60;variant&#x60; of the site. Public is the end-user site, while &#x60;internal&#x60; is the staff-only site with special pages for moderation and management. | [optional] [default to &#39;public&#39;]
  **branch** | **str**| Specifies which git branch the site should load frontend source code from. | [optional] [default to &#39;main&#39;]
 
 ### Return type
@@ -736,6 +825,8 @@ No authorization required
 |-------------|-------------|------------------|
 **200** | **Note:** VRChat uses 302 Redirect to Cloudfront. The implementing library **must** support and follow redirects natively. |  -  |
 **400** | Error response when trying to download non-public and non-main JavaScript or CSS without Admin Credentials. |  -  |
+**401** | A variant other than the default needs a session. |  -  |
+**403** | Only an admin may fetch a variant other than the public one. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**favorites** | [**List[FavoriteGroupContentsEntry]**](FavoriteGroupContentsEntry.md) |  | 
+**favorites** | [**List[FavoriteGroupContentsItem]**](FavoriteGroupContentsItem.md) |  | 
 **total_count** | **int** |  | 
 
 ## Example

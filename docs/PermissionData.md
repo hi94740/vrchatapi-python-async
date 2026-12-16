@@ -1,6 +1,5 @@
 # PermissionData
 
-Specific values afforded the user by this permission
 
 ## Properties
 
@@ -8,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **badges** | **List[str]** | Badges afforded the user by this permission | [optional] 
 **max** | **int** | Maximum value afforded the user by this permission | [optional] 
-**max_favorite_groups** | **Dict[str, int]** | Maximum favorite groups afforded the user by this permission | [optional] 
-**max_favorites_per_group** | **Dict[str, int]** | Maximum favorites per group afforded the user by this permission | [optional] 
+**max_favorite_groups** | **Dict[str, int]** |  | [optional] 
+**max_favorites_per_group** | **Dict[str, int]** |  | [optional] 
 **tags** | **List[str]** | Tags afforded the user by this permission | [optional] 
 
 ## Example

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**otp** | [**List[TwoFactorRecoveryCodesOtpInner]**](TwoFactorRecoveryCodesOtpInner.md) |  | [optional] 
+**otp** | [**List[TwoFactorRecoveryCode]**](TwoFactorRecoveryCode.md) |  | [optional] 
 **requires_two_factor_auth** | **List[str]** |  | [optional] 
 
 ## Example

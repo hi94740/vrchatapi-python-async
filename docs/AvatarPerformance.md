@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**android** | **str** |  | [optional] 
+**android** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **android_sort** | **int** |  | [optional] 
-**ios** | **str** |  | [optional] 
+**ios** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **ios_sort** | **int** |  | [optional] 
-**standalonewindows** | **str** |  | [optional] 
+**standalonewindows** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **standalonewindows_sort** | **int** |  | [optional] 
 
 ## Example

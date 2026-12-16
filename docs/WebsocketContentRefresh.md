@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **content_type** | **str** |  | 
 **file_id** | **str** |  | 
 **item_id** | **str** |  | 
-**item_type** | [**InventoryItemType**](InventoryItemType.md) |  | [default to InventoryItemType.BUNDLE]
+**item_type** | **str** |  | [default to 'bundle']
 
 ## Example
 

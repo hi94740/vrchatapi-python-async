@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **last_post_read_at** | **datetime** |  | [optional] 
 **m_role_ids** | **List[str]** |  | [optional] 
 **manager_notes** | **str** |  | [optional] 
-**membership_status** | **str** |  | [optional] 
+**membership_status** | [**GroupMemberStatus**](GroupMemberStatus.md) |  | [optional] [default to GroupMemberStatus.INACTIVE]
 **permissions** | [**List[GroupPermissions]**](GroupPermissions.md) |  | [optional] 
 **role_ids** | **List[str]** |  | [optional] 
 **user_id** | **str** | A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed. | [optional] 

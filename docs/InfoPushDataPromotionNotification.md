@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **body** | **str** |  | 
 **command** | **str** |  | 
 **image_url** | **str** |  | 
-**parameter** | **str** |  | 
+**parameter** | **str** |  | [optional] 
 **title** | **str** |  | 
 
 ## Example

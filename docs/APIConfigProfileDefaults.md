@@ -6,11 +6,11 @@ Default profile theme colors.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**background_gradient_bottom** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. May be empty. | [optional] 
-**background_gradient_top** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. May be empty. | [optional] 
-**theme_button_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. May be empty. | [optional] 
-**theme_icon_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. May be empty. | [optional] 
-**theme_subtext_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. May be empty. | [optional] 
+**background_gradient_bottom** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. | [optional] 
+**background_gradient_top** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. | [optional] 
+**theme_button_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. | [optional] 
+**theme_icon_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. | [optional] 
+**theme_subtext_color** | **str** | Six hexadecimal digits, without a leading &#x60;#&#x60;. | [optional] 
 
 ## Example
 

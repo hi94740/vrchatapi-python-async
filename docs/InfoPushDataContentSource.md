@@ -1,21 +1,22 @@
 # InfoPushDataContentSource
 
+A ready-made request to an API route whose results the client shows. The fields depend on `kind`.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attribution_response_field** | **str** |  | [optional] 
 **computed_params** | **Dict[str, str]** |  | 
-**endpoint** | **str** |  | 
-**kind** | **str** |  | 
 **method** | **str** |  | 
 **pagination** | [**InfoPushDataContentSourcePagination**](InfoPushDataContentSourcePagination.md) |  | 
 **param_modifiability** | **Dict[str, object]** |  | 
-**params** | **Dict[str, object]** |  | 
+**schema_version** | **int** |  | 
+**endpoint** | **str** |  | 
+**kind** | **str** |  | 
+**params** | [**InfoPushDataContentSourceParams**](InfoPushDataContentSourceParams.md) |  | 
 **response_type** | **str** |  | 
 **results_field** | **str** |  | 
-**schema_version** | **int** |  | 
+**attribution_response_field** | **str** |  | [optional] 
 
 ## Example
 

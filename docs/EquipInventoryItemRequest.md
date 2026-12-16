@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**equip_slot** | [**InventoryEquipSlot**](InventoryEquipSlot.md) |  | [default to InventoryEquipSlot.EMPTY]
+**equip_slot** | **str** |  | [default to '']
 
 ## Example
 

@@ -100,9 +100,22 @@ Compared to [the synchronous SDK](https://github.com/vrchatapi/vrchatapi-python)
   `~()` safe path-parameter charset and the lowercase boolean query parameters
   behave exactly like the synchronous SDK.
 
+## Specification 1.24 upgrade
+
+The SDK is generated from the checksum-pinned [1.24.0 OpenAPI release](https://github.com/vrchatapi/specification/releases/tag/v1.24.0).
+The generated `PlatformHistoryEntry` model is now `PlatformHistoryItem`;
+the high-level `CurrentUserPlatformHistoryInner` alias remains supported.
+The high-level dictionary client still accepts partial responses and enum
+values returned by older server payloads without forcing model validation.
+
+A `friend-online` event without an embedded profile now updates location
+and instance when the event supplies a location. An old offline profile
+status is cleared only when the new location indicates the user is in-game;
+the client does not invent a replacement status.
+
 ## Specification 1.23 upgrade
 
-This release uses stable specification **1.23.0**, its published OpenAPI 3.0
+The 1.23.0 release uses stable specification **1.23.0**, its published OpenAPI 3.0
 bundle, and OpenAPI Generator 7.24.0. The release tag, source commit and asset
 SHA256 are recorded in `specification.json`; `bash generate.sh` downloads and
 verifies that exact bundle. The removed `openapi-legacy.yaml` bundle is no

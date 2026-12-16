@@ -10,13 +10,14 @@ Name | Type | Description | Notes
 **capacity** | **int** |  | 
 **created_at** | **datetime** |  | 
 **default_content_settings** | [**InstanceContentSettings**](InstanceContentSettings.md) |  | [optional] 
-**disabled_prop_abilities** | **List[object]** |  | [optional] 
+**disabled_prop_abilities** | **List[str]** |  | [optional] 
 **favorites** | **int** |  | [default to 0]
 **heat** | **int** |  | [default to 0]
 **id** | **str** | WorldID be \&quot;offline\&quot; on User profiles if you are not friends with that user. | 
 **image_url** | **str** |  | 
 **is_hype_train_eligible** | **bool** |  | [optional] 
 **labs_publication_date** | **str** |  | 
+**major_updated_at** | **datetime** |  | 
 **name** | **str** |  | 
 **occupants** | **int** |  | [default to 0]
 **organization** | **str** |  | [default to 'vrchat']
@@ -27,6 +28,7 @@ Name | Type | Description | Notes
 **recommended_capacity** | **int** |  | [optional] 
 **release_status** | [**ReleaseStatus**](ReleaseStatus.md) |  | [default to ReleaseStatus.PUBLIC]
 **store_id** | **str** |  | [optional] 
+**supported_platforms** | **List[str]** |  | 
 **tags** | **List[str]** |  | 
 **thumbnail_image_url** | **str** |  | 
 **udon_products** | **List[str]** |  | [optional] 

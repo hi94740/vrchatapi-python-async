@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **parameters** | **List[str]** | In case of OpenURL, this would contain the link. | [optional] 
-**command** | **str** |  | 
+**command** | [**InfoPushCommand**](InfoPushCommand.md) |  | 
 
 ## Example
 
