@@ -14,6 +14,7 @@ from vrchatapi.websocket import VRChatEvent, VRChatWebSocket, VRChatWebSocketErr
 from .api import VRChatAPI
 from .presence import (
     VRCHAT_SPECIAL_LOCATION_STRINGS,
+    is_user_in_game,
     parse_vrchat_location_string,
     process_vrchat_string,
 )
@@ -624,7 +625,16 @@ class VRChatUser:
                 "travelingToLocation": "",
             }
             return
-        if (new_data := content.get("user")) is None:
+        new_data = content.get("user")
+        location_only = event_type == "friend-online" and new_data is None
+        if location_only:
+            location = content.get("location")
+            if not isinstance(location, str) or not location.strip():
+                return
+            new_data = {"location": location}
+            # A user-less event only provides location, not a profile snapshot.
+            content = {}
+        elif new_data is None:
             return
         if event_type == "user-update":
             self.data = {**self.data, **new_data}
@@ -648,6 +658,14 @@ class VRChatUser:
                     self.data.get("presence") or {}
                 ).get("location")
         merged = {**self.data, **new_data}
+        if (
+            location_only
+            and merged.get("status") == "offline"
+            and is_user_in_game(new_data)
+        ):
+            # The earlier disconnect status is no longer authoritative. Leave
+            # profile status unknown until VRChat supplies it again.
+            merged.pop("status", None)
         if explicit_location:
             merged.pop("worldId", None)
             merged.pop("instanceId", None)

@@ -1083,3 +1083,46 @@ async def test_non_challenge_auth_error(status: int, body: dict) -> None:
             assert exc.value.status == status
     finally:
         await server.stop()
+
+
+async def test_friend_online_without_user_updates_location_without_guessing_profile(account):
+    await account.start()
+    friend = account.users["usr_friend"]
+    sibling = account.users["usr_self"]
+    sibling_before = sibling.data.copy()
+    await account.handle_event(VRChatEvent("friend-offline", {"userId": friend.id}))
+    assert friend.data["status"] == "offline"
+
+    async def online(location):
+        await account.handle_event(
+            VRChatEvent("friend-online", {"userId": friend.id, "location": location})
+        )
+
+    await online("")
+    assert friend.data["status"] == "offline"
+    await online("wrld_test:one")
+    assert friend.data["worldId"] == "wrld_test"
+    assert friend.data["instanceId"] == "one"
+    assert is_user_in_game(friend.data)
+    assert "status" not in friend.data
+    assert friend.data["displayName"] == "Friend"
+
+    old_world = friend.world
+    await online("wrld_test:two")
+    assert friend.world is old_world
+    assert friend.data["instanceId"] == "two"
+    await account.handle_event(
+        VRChatEvent("user-update", {"userId": friend.id, "user": {"status": "ask me"}})
+    )
+    assert friend.data["status"] == "ask me"
+    assert friend.data["location"] == "wrld_test:two"
+
+    await online("private")
+    assert old_world is not None
+    old_world.data = {"id": "wrld_test", "name": "Late world metadata"}
+    assert friend.world is None
+    assert friend.data["worldId"] == "private"
+    assert friend.data["location"] == "private"
+    assert friend.data["status"] == "ask me"
+    assert sibling.data == sibling_before
+    assert account.available
