@@ -7,6 +7,7 @@ heartbeat frames, close handling) end to end.
 
 import asyncio
 import json
+import logging
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -19,6 +20,7 @@ from vrchatapi.websocket import (
     VRChatEvent,
     VRChatWebSocket,
     VRChatWebSocketError,
+    VRChatWebSocketHandshakeError,
     get_auth_cookie,
 )
 
@@ -157,6 +159,46 @@ async def test_auth_token_is_url_encoded(pipeline_server):
     # unquoted "&" / "=" would have split the query string.
     query, _ = pipeline_server.connections[0]
     assert query["authToken"] == token
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status", [401, 503])
+async def test_handshake_error_does_not_expose_token_in_traceback(status, caplog):
+    token = "test-secret-token"
+    received = []
+
+    async def reject(request):
+        received.append(request.query["authToken"])
+        return web.Response(status=status, reason=f"Untrusted reason: {token}")
+
+    app = web.Application()
+    app.router.add_get("/", reject)
+    runner = web.AppRunner(app, access_log=None)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    host, port = runner.addresses[0]
+    ws = VRChatWebSocket(auth_token=token, endpoint=f"ws://{host}:{port}")
+    try:
+        with pytest.raises(VRChatWebSocketHandshakeError) as error:
+            try:
+                await ws.connect()
+            except VRChatWebSocketError:
+                logging.getLogger(__name__).exception("Pipeline connection failed")
+                raise
+        assert received == [token]
+        assert error.value.status == status
+        assert error.value.__cause__ is None
+        assert error.value.__suppress_context__
+        assert str(status) in caplog.text
+        assert "Traceback" in caplog.text
+        assert token not in caplog.text
+        assert "authToken" not in caplog.text
+        assert "Untrusted reason" not in caplog.text
+        assert ws._session is None
+    finally:
+        await ws.close()
+        await runner.cleanup()
 
 
 @pytest.mark.asyncio

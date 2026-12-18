@@ -128,6 +128,14 @@ class VRChatWebSocketError(Exception):
         self.raw = raw
 
 
+class VRChatWebSocketHandshakeError(VRChatWebSocketError):
+    """A failed pipeline handshake, without credential-bearing request details."""
+
+    def __init__(self, status: int) -> None:
+        super().__init__(f"VRChat pipeline WebSocket handshake failed (HTTP {status})")
+        self.status = status
+
+
 class VRChatEvent:
     """A single decoded message received from the pipeline.
 
@@ -468,12 +476,16 @@ class VRChatWebSocket:
         headers = {"User-Agent": self._user_agent}
         try:
             ws = await session.ws_connect(url, headers=headers, proxy=self._proxy)
-        except Exception:
+        except Exception as exc:
             # Do not leak a freshly-created session on a failed connect;
             # close it so callers do not accumulate resources.
             if self._owned_session and session is self._session:
                 await session.close()
                 self._session = None
+            if isinstance(exc, aiohttp.ClientResponseError):
+                # aiohttp includes the handshake URL (and thus the auth cookie)
+                # in its exception. Do not forward any server-controlled text.
+                raise VRChatWebSocketHandshakeError(exc.status) from None
             raise
 
         self._ws = ws
